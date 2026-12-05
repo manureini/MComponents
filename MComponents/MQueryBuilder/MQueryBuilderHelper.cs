@@ -84,9 +84,9 @@ namespace MComponents.MQueryBuilder
                             MQueryBuilderConditionOperator.LessThan => Expression.LessThan(expr.Body, valueExpr),
                             MQueryBuilderConditionOperator.LessThanOrEqual => Expression.LessThanOrEqual(expr.Body, valueExpr),
 
-                            MQueryBuilderConditionOperator.StartsWith => Expression.Call(expr.Body, typeof(string).GetMethod(nameof(string.StartsWith), new Type[] { typeof(string) }), Expression.Constant(val, typeof(string))),
-                            MQueryBuilderConditionOperator.EndsWith => Expression.Call(expr.Body, typeof(string).GetMethod(nameof(string.EndsWith), new Type[] { typeof(string) }), Expression.Constant(val, typeof(string))),
-                            MQueryBuilderConditionOperator.Contains => Expression.Call(expr.Body, typeof(string).GetMethod(nameof(string.Contains), new Type[] { typeof(string) }), Expression.Constant(val, typeof(string))),
+                            MQueryBuilderConditionOperator.StartsWith => Expression.Call(expr.Body, typeof(string).GetMethod(nameof(string.StartsWith), new Type[] { typeof(string) }), Expression.Constant(val?[0], typeof(string))),
+                            MQueryBuilderConditionOperator.EndsWith => Expression.Call(expr.Body, typeof(string).GetMethod(nameof(string.EndsWith), new Type[] { typeof(string) }), Expression.Constant(val?[0], typeof(string))),
+                            MQueryBuilderConditionOperator.Contains => Expression.Call(expr.Body, typeof(string).GetMethod(nameof(string.Contains), new Type[] { typeof(string) }), Expression.Constant(val?[0], typeof(string))),
 
                             _ => Expression.Equal(expr.Body, valueExpr),
                         };
@@ -146,28 +146,6 @@ namespace MComponents.MQueryBuilder
 
                 return base.VisitParameter(node);
             }
-        }
-
-        internal class ExpressionContainsExpressionParameter : ExpressionVisitor
-        {
-            private readonly ParameterExpression mExpression;
-
-            public bool ContainsExpressionParameter { get; set; }
-
-            public ExpressionContainsExpressionParameter(ParameterExpression pExpression)
-            {
-                mExpression = pExpression;
-            }
-
-            protected override Expression VisitParameter(ParameterExpression node)
-            {
-                if (mExpression == node)
-                {
-                    ContainsExpressionParameter = true;
-                }
-
-                return base.VisitParameter(node);
-            }
-        }
+        }         
     }
 }
