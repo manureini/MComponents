@@ -683,7 +683,7 @@ namespace MComponents.MSelect
 
             UpdateDescription();
             ValuesChanged.InvokeAsync(Values);
-            EditContext.NotifyFieldChanged(FieldIdentifier);
+            EditContext?.NotifyFieldChanged(FieldIdentifier);
         }
 
         override protected string FormatValueAsString(T value)
@@ -737,7 +737,7 @@ namespace MComponents.MSelect
 
                 UpdateDescription();
                 ValuesChanged.InvokeAsync(Values);
-                EditContext.NotifyFieldChanged(FieldIdentifier);
+                EditContext?.NotifyFieldChanged(FieldIdentifier);
             }
             else
             {
